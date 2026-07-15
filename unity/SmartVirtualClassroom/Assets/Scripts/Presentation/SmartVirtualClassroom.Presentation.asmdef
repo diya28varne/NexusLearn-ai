@@ -1,0 +1,23 @@
+{
+    "name": "SmartVirtualClassroom.Presentation",
+    "rootNamespace": "SmartVirtualClassroom.Presentation",
+    "references": [
+        "SmartVirtualClassroom.Core",
+        "SmartVirtualClassroom.Domain",
+        "SmartVirtualClassroom.Infrastructure",
+        "SmartVirtualClassroom.Application",
+        "Unity.XR.Interaction.Toolkit",
+        "Unity.XR.CoreUtils",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

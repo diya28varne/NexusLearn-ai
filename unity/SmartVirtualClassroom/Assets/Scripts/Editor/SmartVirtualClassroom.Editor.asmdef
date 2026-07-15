@@ -1,0 +1,26 @@
+{
+    "name": "SmartVirtualClassroom.Editor",
+    "rootNamespace": "SmartVirtualClassroom.Editor",
+    "references": [
+        "SmartVirtualClassroom.Core",
+        "SmartVirtualClassroom.Domain",
+        "SmartVirtualClassroom.Infrastructure",
+        "SmartVirtualClassroom.Application",
+        "SmartVirtualClassroom.Presentation",
+        "Unity.XR.Interaction.Toolkit",
+        "Unity.XR.CoreUtils",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

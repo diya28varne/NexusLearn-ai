@@ -1,0 +1,22 @@
+openapi: 3.1.0
+info:
+  title: Smart Virtual Classroom API
+  version: 1.0.0
+  description: |
+    REST API for the AI-Powered Smart Virtual Classroom platform.
+    Full specification auto-generated from FastAPI during Phase 1 implementation.
+    See docs/API_SPECIFICATION.md for endpoint documentation.
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local development
+  - url: https://api.virtualcampus.ai/v1
+    description: Production
+paths: {}
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - BearerAuth: []

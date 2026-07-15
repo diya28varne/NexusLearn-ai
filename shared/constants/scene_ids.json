@@ -1,0 +1,29 @@
+{
+  "scenes": [
+    {
+      "scene_id": "main_tower",
+      "display_name": "Main Tower",
+      "unity_scene_name": "MainTower",
+      "icon": "skyscraper"
+    },
+    {
+      "scene_id": "lecture_hall",
+      "display_name": "Lecture Hall",
+      "unity_scene_name": "LectureHall",
+      "icon": "graduation_cap"
+    },
+    {
+      "scene_id": "tech_lab",
+      "display_name": "Tech Lab",
+      "unity_scene_name": "TechLab",
+      "icon": "beaker",
+      "booking_required": true
+    },
+    {
+      "scene_id": "library",
+      "display_name": "Library",
+      "unity_scene_name": "Library",
+      "icon": "books"
+    }
+  ]
+}

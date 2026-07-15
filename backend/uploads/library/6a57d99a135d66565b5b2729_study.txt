@@ -1,0 +1,3 @@
+Graph Traversal includes BFS and DFS. BFS uses a queue. DFS uses recursion.
+Binary Search Trees maintain sorted order with O(log n) average search.
+Recursion requires a base case to terminate.

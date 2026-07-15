@@ -1,0 +1,19 @@
+{
+  "courses": [
+    {
+      "code": "CS301",
+      "title": "Data Structures & Algorithms",
+      "scenes": ["main_tower", "lecture_hall", "tech_lab", "library"]
+    },
+    {
+      "code": "PH201",
+      "title": "Modern Physics",
+      "scenes": ["main_tower", "lecture_hall", "library"]
+    },
+    {
+      "code": "NT401",
+      "title": "Network Security",
+      "scenes": ["main_tower", "tech_lab", "library"]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: smart-classroom-api-config
+data:
+  ENVIRONMENT: staging
+  API_V1_PREFIX: /api/v1
+  MONGODB_DB_NAME: smart_virtual_classroom
+  LLM_PROVIDER: openai
+  DEV_AUTH_BYPASS: "false"
+  DEV_AI_MOCK: "false"
+  ENABLE_API_DOCS: "false"
+  ENABLE_METRICS: "true"
+  CORS_ORIGINS: "https://dashboard.virtualcampus.ai"
+
+---
+# Create secrets separately — never commit real values:
+# kubectl create secret generic smart-classroom-api-secrets \
+#   --from-literal=JWT_SECRET=... \
+#   --from-literal=MONGODB_URI=... \
+#   --from-literal=LLM_API_KEY=... \
+#   --from-file=FIREBASE_CREDENTIALS_PATH=firebase-credentials.json
