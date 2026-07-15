@@ -120,7 +120,7 @@ Open http://localhost:3000 — requires backend with `DEV_AUTH_BYPASS=true`.
 - **Adaptive Learning** — ✅ Shipped (Phase C)
 - **AI Library + Knowledge Graph** — ✅ Shipped (Phase D)
 - **Coding Playground** — ✅ Shipped (Phase E)
-- **Career & Placement** — Mock interviews, company readiness scores
+- **Career & Placement** — ✅ Shipped (Phase F) — mock interviews, company readiness, game-style Main Tower roadmaps
 - **Teacher / Admin / Parent dashboards** — Role-based analytics
 
 See [Phased Roadmap](docs/NEXUSLEARN_ROADMAP.md) for implementation order.
