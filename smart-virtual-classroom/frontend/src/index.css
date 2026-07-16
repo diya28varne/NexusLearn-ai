@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-deep: #fafafa;
+    --bg-surface: #ffffff;
+    --bg-raised: #f0f0f5;
+    --border: #d4d2e8;
+    --text-pri: #1e1e3a;
+    --text-sec: #5a5878;
+    --text-muted: #9896b0;
+    --purple: #534ab7;
+    --purple-lt: #9990e8;
+    --teal: #1d9e75;
+    --amber: #ef9f27;
+    --coral: #d85a30;
+  }
+
+  .dark {
+    --bg-deep: #050510;
+    --bg-surface: #0d0d1f;
+    --bg-raised: #1e1e3a;
+    --border: #2a2850;
+    --text-pri: #e0dff8;
+    --text-sec: #8884b0;
+    --text-muted: #4a4870;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-bg-deep text-text-pri font-sans antialiased;
+    background-color: var(--bg-deep);
+    color: var(--text-pri);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+  }
+
+  ::selection {
+    @apply bg-purple/30 text-text-pri;
+  }
+}
+
+@layer utilities {
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(83, 74, 183, 0.18);
+  }
+
+  .glow-teal {
+    box-shadow: 0 0 20px rgba(29, 158, 117, 0.18);
+  }
+
+  .focus-blur {
+    filter: blur(8px);
+    pointer-events: none;
+    user-select: none;
+  }
+}

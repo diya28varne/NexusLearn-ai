@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+anthropic
+pymongo
+firebase-admin
+python-dotenv
+websockets
+pydantic

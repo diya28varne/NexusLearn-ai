@@ -26,6 +26,12 @@ node_modules/
 web-dashboard/.next/
 web-dashboard/out/
 web-dashboard/.env.local
+smart-virtual-classroom/frontend/node_modules/
+smart-virtual-classroom/frontend/dist/
+smart-virtual-classroom/frontend/.env
+smart-virtual-classroom/frontend/vite.config.js
+smart-virtual-classroom/frontend/vite.config.d.ts
+smart-virtual-classroom/backend/.venv/
 
 # IDE
 .idea/
