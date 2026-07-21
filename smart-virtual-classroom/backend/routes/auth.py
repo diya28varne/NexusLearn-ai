@@ -8,7 +8,7 @@ import uuid
 from fastapi import APIRouter, HTTPException
 from firebase_admin import auth as firebase_auth
 
-from models.student import AuthVerifyRequest, AuthVerifyResponse, EnrolledSubject, Student
+from models.student import AuthLoginRequest, AuthVerifyRequest, AuthVerifyResponse, EnrolledSubject, Student
 
 router = APIRouter()
 
@@ -18,11 +18,13 @@ def _dev_bypass_enabled() -> bool:
 
 
 def _dev_student() -> Student:
+    email = os.getenv("DEV_AUTH_EMAIL", "diyavarne28@gmail.com").strip()
+    name = os.getenv("DEV_AUTH_NAME", "Diya Varne").strip()
     return Student(
         id="dev-student-001",
         firebaseUid="dev-firebase-uid",
-        name="Demo Student",
-        email="demo@virtualcampus.ai",
+        name=name,
+        email=email,
         avatarUrl=None,
         enrolledSubjects=[
             EnrolledSubject(subjectId="data-structures", enrolledAt="2026-01-15T00:00:00Z"),
@@ -31,10 +33,55 @@ def _dev_student() -> Student:
     )
 
 
+def _student_from_email(email: str) -> Student:
+    name = os.getenv("DEV_AUTH_NAME", "Diya Varne").strip()
+    local_id = email.lower().replace("@", "-at-").replace(".", "-")
+    return Student(
+        id=f"local-{local_id}",
+        firebaseUid=f"local-{local_id}",
+        name=name,
+        email=email,
+        avatarUrl=None,
+        enrolledSubjects=[
+            EnrolledSubject(subjectId="data-structures", enrolledAt="2026-01-15T00:00:00Z"),
+            EnrolledSubject(subjectId="algorithms", enrolledAt="2026-01-20T00:00:00Z"),
+        ],
+    )
+
+
+def _local_token(email: str) -> str:
+    return f"local:{email.lower()}"
+
+
+@router.post("/login", response_model=AuthVerifyResponse)
+async def login(body: AuthLoginRequest) -> AuthVerifyResponse:
+    """Dev/local email login when Firebase is not configured."""
+    if not _dev_bypass_enabled():
+        raise HTTPException(
+            status_code=501,
+            detail="Email login requires Firebase. Set DEV_AUTH_BYPASS=true for local development.",
+        )
+
+    expected_email = os.getenv("DEV_AUTH_EMAIL", "diyavarne28@gmail.com").strip().lower()
+    expected_password = os.getenv("DEV_AUTH_PASSWORD", "Diya@28")
+
+    if body.email.strip().lower() != expected_email or body.password != expected_password:
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+
+    student = _student_from_email(body.email.strip())
+    token = _local_token(body.email.strip())
+    return AuthVerifyResponse(valid=True, student=student, token=token)
+
+
 @router.post("/verify", response_model=AuthVerifyResponse)
 async def verify_token(body: AuthVerifyRequest) -> AuthVerifyResponse:
     """Verify Firebase ID token or use dev bypass when enabled."""
     token = body.idToken or ""
+
+    if token.startswith("local:") and _dev_bypass_enabled():
+        email = token.split(":", 1)[1]
+        student = _student_from_email(email)
+        return AuthVerifyResponse(valid=True, student=student, token=token)
 
     if _dev_bypass_enabled() and (not token or token == "dev-token"):
         student = _dev_student()

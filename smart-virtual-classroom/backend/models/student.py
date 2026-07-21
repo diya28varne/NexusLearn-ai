@@ -21,6 +21,11 @@ class AuthVerifyRequest(BaseModel):
     idToken: str | None = None
 
 
+class AuthLoginRequest(BaseModel):
+    email: str
+    password: str
+
+
 class AuthVerifyResponse(BaseModel):
     valid: bool
     student: Student

@@ -20,8 +20,8 @@ export function Login() {
   const navigate = useNavigate();
   const user = useAppStore((s) => s.user);
   const setUser = useAppStore((s) => s.setUser);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("diyavarne28@gmail.com");
+  const [password, setPassword] = useState("Diya@28");
   const [loading, setLoading] = useState<string | null>(null);
   const [register, setRegister] = useState(false);
 
@@ -60,8 +60,10 @@ export function Login() {
     e.preventDefault();
     setLoading("email");
     try {
-      const user = await loginWithEmail(email, password, register);
-      await verifyAndEnter(await user.getIdToken());
+      const result = await loginWithEmail(email, password, register);
+      const token =
+        typeof result === "string" ? result : await result.getIdToken();
+      await verifyAndEnter(token);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Email login failed");
     } finally {
@@ -90,10 +92,10 @@ export function Login() {
 
       <Card className="relative z-10 w-full max-w-md glow-purple">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-purple/20 text-2xl font-bold text-purple-lt">
-            VC
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-purple to-purple/60 text-2xl font-bold text-white glow-purple">
+            V
           </div>
-          <CardTitle className="text-2xl">Smart Virtual Classroom</CardTitle>
+          <CardTitle className="text-2xl">VirtualCampus AI</CardTitle>
           <CardDescription>Sign in to enter the virtual campus</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

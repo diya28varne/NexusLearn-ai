@@ -1,5 +1,75 @@
 import type { BuildingConfig } from "@/types";
 
+export const COURSES = ["CS301", "PH201", "NT401"] as const;
+
+export type CourseCode = (typeof COURSES)[number];
+
+export const MAIN_TABS = [
+  { to: "/dashboard", label: "Virtual Campus", icon: "Map" as const },
+  { to: "/tutor", label: "AI Tutor", icon: "Bot" as const },
+  { to: "/labs", label: "Interactive Labs", icon: "Beaker" as const },
+  { to: "/analytics", label: "Analytics", icon: "BarChart3" as const },
+] as const;
+
+export interface CampusLocation {
+  id: string;
+  name: string;
+  icon: string;
+  bgClass: string;
+  borderClass: string;
+  route: string;
+  subtitle: string;
+}
+
+export const CAMPUS_LOCATIONS: CampusLocation[] = [
+  {
+    id: "main_tower",
+    name: "Main Tower",
+    icon: "🏛️",
+    bgClass: "bg-[#12122a]",
+    borderClass: "border-[#2a2850]",
+    route: "/campus",
+    subtitle: "Core curriculum hub",
+  },
+  {
+    id: "lecture_hall",
+    name: "Lecture Hall",
+    icon: "🎓",
+    bgClass: "bg-[#0c1f18]",
+    borderClass: "border-[#1a3d30]",
+    route: "/classroom/main",
+    subtitle: "Live sessions • 42 seats",
+  },
+  {
+    id: "tech_lab",
+    name: "Tech Lab",
+    icon: "🔬",
+    bgClass: "bg-[#141028]",
+    borderClass: "border-purple/60",
+    route: "/labs",
+    subtitle: "VR Lab • Booking open",
+  },
+  {
+    id: "library",
+    name: "Library",
+    icon: "📚",
+    bgClass: "bg-[#1f140e]",
+    borderClass: "border-[#3d2818]",
+    route: "/notes",
+    subtitle: "Knowledge base • Open 24/7",
+  },
+];
+
+export const CAMPUS_METRICS = {
+  studentsOnline: 247,
+  studentsDelta: 12,
+  activeSessions: 18,
+  labsRunning: 3,
+  aiQueries: "1.2k",
+  aiResponseAvg: "4.8s",
+  headerOnline: 24,
+};
+
 export const BUILDINGS: BuildingConfig[] = [
   {
     id: "main_tower",

@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { CourseCode } from "@/lib/constants";
 import type { ChatMessage } from "@/types";
 
 interface AuthUser {
@@ -12,11 +13,13 @@ interface AuthUser {
 interface AppState {
   user: AuthUser | null;
   subject: string;
+  courseCode: CourseCode;
   darkMode: boolean;
   voiceOutput: boolean;
   chatHistory: Record<string, ChatMessage[]>;
   setUser: (user: AuthUser | null) => void;
   setSubject: (subject: string) => void;
+  setCourseCode: (code: CourseCode) => void;
   toggleDarkMode: () => void;
   setVoiceOutput: (v: boolean) => void;
   addMessage: (subject: string, msg: ChatMessage) => void;
@@ -29,11 +32,13 @@ export const useAppStore = create<AppState>()(
     (set, get) => ({
       user: null,
       subject: "Data Structures",
+      courseCode: "CS301",
       darkMode: true,
       voiceOutput: false,
       chatHistory: {},
       setUser: (user) => set({ user }),
       setSubject: (subject) => set({ subject }),
+      setCourseCode: (courseCode) => set({ courseCode }),
       toggleDarkMode: () => set({ darkMode: !get().darkMode }),
       setVoiceOutput: (voiceOutput) => set({ voiceOutput }),
       addMessage: (subject, msg) => {
@@ -49,6 +54,14 @@ export const useAppStore = create<AppState>()(
         set({ user: null });
       },
     }),
-    { name: "virtualcampus-store", partialize: (s) => ({ darkMode: s.darkMode, chatHistory: s.chatHistory, subject: s.subject }) },
+    {
+      name: "virtualcampus-store",
+      partialize: (s) => ({
+        darkMode: s.darkMode,
+        chatHistory: s.chatHistory,
+        subject: s.subject,
+        courseCode: s.courseCode,
+      }),
+    },
   ),
 );

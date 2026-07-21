@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
-import { Sidebar, MobileNav } from "@/components/layout/Sidebar";
+import { MobileNav } from "@/components/layout/Sidebar";
+import { MainTabNav } from "@/components/layout/MainTabNav";
 import { Topbar } from "@/components/layout/Topbar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useFocusMode } from "@/hooks/useFocusMode";
@@ -13,17 +14,15 @@ export function AppShell() {
     <TooltipProvider delayDuration={200}>
       <div className="flex h-screen flex-col overflow-hidden bg-bg-deep">
         <Topbar />
-        <div className="flex min-h-0 flex-1">
-          <Sidebar />
-          <main
-            className={cn(
-              "relative min-h-0 flex-1 overflow-y-auto pb-14 md:pb-0 transition-all duration-300",
-              inactive && "focus-blur",
-            )}
-          >
-            <Outlet />
-          </main>
-        </div>
+        <MainTabNav />
+        <main
+          className={cn(
+            "relative min-h-0 flex-1 overflow-y-auto pb-16 md:pb-0 transition-all duration-300",
+            inactive && "focus-blur",
+          )}
+        >
+          <Outlet />
+        </main>
         <MobileNav />
 
         {inactive && (

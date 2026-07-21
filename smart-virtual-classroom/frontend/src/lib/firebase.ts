@@ -1,5 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
+import { isFirebaseConfigured, loginWithEmailLocal } from "@/lib/api";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY ?? "demo",
@@ -19,6 +20,12 @@ export async function loginWithGoogle() {
 }
 
 export async function loginWithEmail(email: string, password: string, register = false) {
+  if (!isFirebaseConfigured()) {
+    if (register) {
+      throw new Error("Registration requires Firebase. Use Sign in with your existing account.");
+    }
+    return loginWithEmailLocal(email, password);
+  }
   const fn = register ? createUserWithEmailAndPassword : signInWithEmailAndPassword;
   const result = await fn(auth, email, password);
   const token = await result.user.getIdToken();
