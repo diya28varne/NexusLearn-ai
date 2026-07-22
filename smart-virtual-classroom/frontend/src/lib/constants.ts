@@ -28,8 +28,8 @@ export const CAMPUS_LOCATIONS: CampusLocation[] = [
     icon: "🏛️",
     bgClass: "bg-[#12122a]",
     borderClass: "border-[#2a2850]",
-    route: "/campus",
-    subtitle: "Core curriculum hub",
+    route: "/tower",
+    subtitle: "6 skill tracks · quest map",
   },
   {
     id: "lecture_hall",
@@ -75,7 +75,7 @@ export const BUILDINGS: BuildingConfig[] = [
     id: "main_tower",
     name: "Main Tower",
     color: "#534AB7",
-    route: "/classroom/main",
+    route: "/tower",
     position: [-8, 0, -4],
   },
   {

@@ -14,6 +14,7 @@ import Labs from "@/pages/Labs";
 import LabsPage from "@/pages/LabsPage";
 import Profile from "@/pages/Profile";
 import Notes from "@/pages/Notes";
+import MainTower from "@/pages/MainTower";
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const user = useAppStore((s) => s.user);
@@ -44,6 +45,7 @@ function AnimatedRoutes() {
             }
           >
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/tower" element={<MainTower />} />
             <Route path="/campus" element={<Campus />} />
             <Route path="/classroom/:roomId" element={<Classroom />} />
             <Route path="/tutor" element={<Tutor />} />

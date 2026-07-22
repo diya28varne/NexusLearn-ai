@@ -74,4 +74,54 @@
     pointer-events: none;
     user-select: none;
   }
+
+  .tower-grid-bg {
+    background-color: var(--bg-deep);
+    background-image:
+      linear-gradient(rgba(83, 74, 183, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(83, 74, 183, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .tower-quest-pulse {
+    animation: tower-pulse 2s ease-in-out infinite;
+  }
+
+  .tower-float {
+    animation: tower-float 3s ease-in-out infinite;
+  }
+
+  .tower-xp-bar {
+    animation: tower-shimmer 2.5s ease-in-out infinite;
+  }
+
+  @keyframes tower-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(153, 144, 232, 0.35);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(153, 144, 232, 0);
+    }
+  }
+
+  @keyframes tower-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes tower-shimmer {
+    0%,
+    100% {
+      filter: brightness(1);
+    }
+    50% {
+      filter: brightness(1.15);
+    }
+  }
 }
