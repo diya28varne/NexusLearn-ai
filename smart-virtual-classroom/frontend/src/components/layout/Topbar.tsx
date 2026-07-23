@@ -1,7 +1,8 @@
-import { LogOut } from "lucide-react";
+import { Flame, LogOut } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAppStore } from "@/store/useAppStore";
 import { CAMPUS_METRICS, COURSES, type CourseCode } from "@/lib/constants";
+import { DEMO_GAMIFICATION } from "@/data/gamification";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -50,6 +51,13 @@ export function Topbar() {
       </div>
 
       <div className="flex items-center gap-3">
+        <div
+          className="hidden items-center gap-1.5 rounded-full border border-amber/30 bg-amber/10 px-2.5 py-1 md:flex"
+          title="Study streak"
+        >
+          <Flame className="h-3.5 w-3.5 text-amber" />
+          <span className="text-xs font-bold text-amber">{DEMO_GAMIFICATION.streakDays}d</span>
+        </div>
         <div className="hidden items-center gap-2 sm:flex">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-60" />

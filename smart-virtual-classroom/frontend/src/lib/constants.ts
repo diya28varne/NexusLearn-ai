@@ -1,3 +1,5 @@
+import type { LucideIcon } from "lucide-react";
+import { BookOpen, Building2, FlaskConical, GraduationCap } from "lucide-react";
 import type { BuildingConfig } from "@/types";
 
 export const COURSES = ["CS301", "PH201", "NT401"] as const;
@@ -15,6 +17,7 @@ export interface CampusLocation {
   id: string;
   name: string;
   icon: string;
+  lucideIcon: LucideIcon;
   bgClass: string;
   borderClass: string;
   route: string;
@@ -26,6 +29,7 @@ export const CAMPUS_LOCATIONS: CampusLocation[] = [
     id: "main_tower",
     name: "Main Tower",
     icon: "🏛️",
+    lucideIcon: Building2,
     bgClass: "bg-[#12122a]",
     borderClass: "border-[#2a2850]",
     route: "/tower",
@@ -35,6 +39,7 @@ export const CAMPUS_LOCATIONS: CampusLocation[] = [
     id: "lecture_hall",
     name: "Lecture Hall",
     icon: "🎓",
+    lucideIcon: GraduationCap,
     bgClass: "bg-[#0c1f18]",
     borderClass: "border-[#1a3d30]",
     route: "/classroom/main",
@@ -44,6 +49,7 @@ export const CAMPUS_LOCATIONS: CampusLocation[] = [
     id: "tech_lab",
     name: "Tech Lab",
     icon: "🔬",
+    lucideIcon: FlaskConical,
     bgClass: "bg-[#141028]",
     borderClass: "border-purple/60",
     route: "/labs",
@@ -53,6 +59,7 @@ export const CAMPUS_LOCATIONS: CampusLocation[] = [
     id: "library",
     name: "Library",
     icon: "📚",
+    lucideIcon: BookOpen,
     bgClass: "bg-[#1f140e]",
     borderClass: "border-[#3d2818]",
     route: "/notes",
